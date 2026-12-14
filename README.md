@@ -40,21 +40,21 @@ $env:JAVA_HOME = "C:\Program Files\Java\jdk-21"
 
 ## Endpoints
 
-| Método | Caminho | Operação | Sucesso |
-|---|---|---|---|
-| POST | `/clientes` | Cadastrar cliente | 201 |
-| GET | `/clientes` | Listar clientes | 200 |
-| GET | `/clientes/{id}` | Consultar cliente | 200 |
-| DELETE | `/clientes/{id}` | Excluir cliente | 204 |
-| POST | `/produtos` | Cadastrar produto | 201 |
-| GET | `/produtos` | Listar produtos | 200 |
-| GET | `/produtos/{id}` | Consultar produto | 200 |
-| PUT | `/produtos/{id}` | Atualizar produto | 200 |
-| DELETE | `/produtos/{id}` | Excluir produto | 204 |
-| POST | `/pedidos` | Registrar pedido | 201 |
-| GET | `/pedidos` | Listar pedidos | 200 |
-| GET | `/pedidos/{id}` | Consultar pedido | 200 |
-| DELETE | `/pedidos/{id}` | Excluir pedido | 204 |
+| Método | Caminho          | Operação          | Sucesso |
+| ------ | ---------------- | ----------------- | ------- |
+| POST   | `/clientes`      | Cadastrar cliente | 201     |
+| GET    | `/clientes`      | Listar clientes   | 200     |
+| GET    | `/clientes/{id}` | Consultar cliente | 200     |
+| DELETE | `/clientes/{id}` | Excluir cliente   | 204     |
+| POST   | `/produtos`      | Cadastrar produto | 201     |
+| GET    | `/produtos`      | Listar produtos   | 200     |
+| GET    | `/produtos/{id}` | Consultar produto | 200     |
+| PUT    | `/produtos/{id}` | Atualizar produto | 200     |
+| DELETE | `/produtos/{id}` | Excluir produto   | 204     |
+| POST   | `/pedidos`       | Registrar pedido  | 201     |
+| GET    | `/pedidos`       | Listar pedidos    | 200     |
+| GET    | `/pedidos/{id}`  | Consultar pedido  | 200     |
+| DELETE | `/pedidos/{id}`  | Excluir pedido    | 204     |
 
 ## Exemplos
 
@@ -62,9 +62,13 @@ Os corpos das requisições são enviados em JSON (`Content-Type: application/js
 
 **Cadastrar cliente** — `POST /clientes`
 
+Requisição:
+
 ```json
 { "nome": "NomeDoAluno1234567" }
 ```
+
+Resposta (`201 Created`):
 
 ```json
 { "id": 1, "nome": "NomeDoAluno1234567", "clienteDesde": "2026-12-14" }
@@ -72,9 +76,13 @@ Os corpos das requisições são enviados em JSON (`Content-Type: application/js
 
 **Cadastrar produto** — `POST /produtos`
 
+Requisição:
+
 ```json
 { "nome": "Baozi Tradicional", "preco": 8.00, "estoque": true }
 ```
+
+Resposta (`201 Created`):
 
 ```json
 { "id": 1, "nome": "Baozi Tradicional", "preco": 8.00, "estoque": true }
@@ -82,9 +90,13 @@ Os corpos das requisições são enviados em JSON (`Content-Type: application/js
 
 **Registrar pedido** — `POST /pedidos`
 
+Requisição:
+
 ```json
 { "clienteId": 1, "produtoId": 1, "quantidade": 5 }
 ```
+
+Resposta (`201 Created`):
 
 ```json
 { "id": 1, "clienteId": 1, "produtoId": 1, "quantidade": 5, "valorTotal": 40.00 }
@@ -103,13 +115,13 @@ Os corpos das requisições são enviados em JSON (`Content-Type: application/js
 
 ## Erros
 
-| Código | Situação |
-|---|---|
-| 400 | Dados ausentes, inválidos ou com tipo incorreto |
-| 404 | Recurso, referência ou rota inexistente |
-| 405 / 415 | Método HTTP ou tipo de conteúdo não suportado |
-| 409 | Produto indisponível ou exclusão de registro com pedidos |
-| 500 | Falha inesperada (detalhes apenas no log do servidor) |
+| Código    | Situação                                                 |
+| --------- | -------------------------------------------------------- |
+| 400       | Dados ausentes, inválidos ou com tipo incorreto          |
+| 404       | Recurso, referência ou rota inexistente                  |
+| 405 / 415 | Método HTTP ou tipo de conteúdo não suportado            |
+| 409       | Produto indisponível ou exclusão de registro com pedidos |
+| 500       | Falha inesperada (detalhes apenas no log do servidor)    |
 
 ```json
 {

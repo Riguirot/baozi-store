@@ -9,7 +9,7 @@ Fluxo: **cadastrar cliente → cadastrar produto → registrar pedido → consul
 3. Troque `NomeDoAluno1234567` pelo seu nome seguido do RU.
 4. Execute os passos na ordem, sem reiniciar a aplicação.
 
-Os itens marcados com 📷 são os prints obrigatórios do PDF. Em cada print, mostre método, URL, corpo enviado, status e resposta.
+Os passos 1 a 9, 20, 22 e 23 são os prints obrigatórios do PDF. Em cada print, mostre método, URL, corpo enviado, status e resposta.
 
 ## Parte 1 — Fluxo principal
 
@@ -38,7 +38,7 @@ O caminho normal do negócio. Gera os prints de POST e GET do PDF.
 ```json
 {
   "nome": "Baozi Tradicional",
-  "preco": 8.0,
+  "preco": 8.00,
   "estoque": true
 }
 ```
@@ -46,7 +46,7 @@ O caminho normal do negócio. Gera os prints de POST e GET do PDF.
 **Esperado:** 201. Recebe `id` 1 e fica disponível para venda.
 
 ```json
-{ "id": 1, "nome": "Baozi Tradicional", "preco": 8.0, "estoque": true }
+{ "id": 1, "nome": "Baozi Tradicional", "preco": 8.00, "estoque": true }
 ```
 
 ### 3. Registrar o pedido
@@ -64,7 +64,7 @@ O caminho normal do negócio. Gera os prints de POST e GET do PDF.
 **Esperado:** 201. `valorTotal` = 40.00 (5 × 8.00), calculado pelo servidor.
 
 ```json
-{ "id": 1, "clienteId": 1, "produtoId": 1, "quantidade": 5, "valorTotal": 40.0 }
+{ "id": 1, "clienteId": 1, "produtoId": 1, "quantidade": 5, "valorTotal": 40.00 }
 ```
 
 ### 4. Listar clientes
@@ -84,7 +84,7 @@ O caminho normal do negócio. Gera os prints de POST e GET do PDF.
 **Esperado:** 200. A lista contém o Baozi Tradicional.
 
 ```json
-[{ "id": 1, "nome": "Baozi Tradicional", "preco": 8.0, "estoque": true }]
+[{ "id": 1, "nome": "Baozi Tradicional", "preco": 8.00, "estoque": true }]
 ```
 
 ### 6. Listar pedidos
@@ -100,7 +100,7 @@ O caminho normal do negócio. Gera os prints de POST e GET do PDF.
     "clienteId": 1,
     "produtoId": 1,
     "quantidade": 5,
-    "valorTotal": 40.0
+    "valorTotal": 40.00
   }
 ]
 ```
@@ -122,7 +122,7 @@ O caminho normal do negócio. Gera os prints de POST e GET do PDF.
 **Esperado:** 200. Mesmos dados do cadastro.
 
 ```json
-{ "id": 1, "nome": "Baozi Tradicional", "preco": 8.0, "estoque": true }
+{ "id": 1, "nome": "Baozi Tradicional", "preco": 8.00, "estoque": true }
 ```
 
 ### 9. Consultar o pedido por ID
@@ -132,7 +132,7 @@ O caminho normal do negócio. Gera os prints de POST e GET do PDF.
 **Esperado:** 200. `clienteId` 1, `produtoId` 1, quantidade 5 e total 40.00.
 
 ```json
-{ "id": 1, "clienteId": 1, "produtoId": 1, "quantidade": 5, "valorTotal": 40.0 }
+{ "id": 1, "clienteId": 1, "produtoId": 1, "quantidade": 5, "valorTotal": 40.00 }
 ```
 
 ## Parte 2 — Regras de negócio
@@ -146,7 +146,7 @@ Comprovam as regras do projeto. Os prints são opcionais.
 ```json
 {
   "nome": "Baozi Tradicional",
-  "preco": 10.0,
+  "preco": 10.00,
   "estoque": true
 }
 ```
@@ -154,7 +154,7 @@ Comprovam as regras do projeto. Os prints são opcionais.
 **Esperado:** 200. O preço passa a 10.00.
 
 ```json
-{ "id": 1, "nome": "Baozi Tradicional", "preco": 10.0, "estoque": true }
+{ "id": 1, "nome": "Baozi Tradicional", "preco": 10.00, "estoque": true }
 ```
 
 ### 11. Conferir que o pedido antigo não mudou
@@ -164,7 +164,7 @@ Comprovam as regras do projeto. Os prints são opcionais.
 **Esperado:** 200. `valorTotal` continua 40.00.
 
 ```json
-{ "id": 1, "clienteId": 1, "produtoId": 1, "quantidade": 5, "valorTotal": 40.0 }
+{ "id": 1, "clienteId": 1, "produtoId": 1, "quantidade": 5, "valorTotal": 40.00 }
 ```
 
 ### 12. Cadastrar produto sem informar `estoque`
@@ -174,14 +174,14 @@ Comprovam as regras do projeto. Os prints são opcionais.
 ```json
 {
   "nome": "Baozi Doce",
-  "preco": 9.0
+  "preco": 9.00
 }
 ```
 
 **Esperado:** 201. Recebe `id` 2 e `estoque` = false.
 
 ```json
-{ "id": 2, "nome": "Baozi Doce", "preco": 9.0, "estoque": false }
+{ "id": 2, "nome": "Baozi Doce", "preco": 9.00, "estoque": false }
 ```
 
 ### 13. Pedir um produto indisponível

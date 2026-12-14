@@ -4,7 +4,7 @@
 **Instituição:** Centro Universitário Internacional UNINTER  
 **Base principal:** *Trabalho de Desenvolvimento Web Back End — API REST Baozi Store*, material da professora Luciane Kanashiro, Me.  
 **Modelo de entrega:** `ATIVIDADE PRATICA - MODELO.docx`  
-**Status:** Documento de trabalho ativo — Fases 1 a 4 concluídas em 13/12/2026 e Fase 5 em 14/12/2026. Próxima etapa: Fase 6 — Testes e validação.
+**Status:** Documento de trabalho ativo — Fases 1 a 4 concluídas em 13/12/2026 e Fases 5 e 6 em 14/12/2026. Fase 7 — Documentação e entrega em andamento.
 
 ---
 
@@ -476,22 +476,22 @@ A estrutura abaixo segue os cinco itens do modelo DOCX e do manual da professora
 
 ### 7.3. Checklist final de entrega
 
-- [ ] Capa preenchida corretamente com os dados do aluno.
-- [ ] Situação fictícia da Baozi Store descrita.
-- [ ] Cliente identificado com nome seguido do RU.
-- [ ] Produto e pedido descritos na situação fictícia.
-- [ ] Diagrama de Caso de Uso incluído.
-- [ ] Entidades e campos documentados.
-- [ ] Endpoints implementados documentados.
-- [ ] Prints de POST para Cliente, Produto e Pedido.
-- [ ] Prints de GET geral para as três entidades.
-- [ ] Prints de GET por ID para as três entidades.
-- [ ] Prints de DELETE para as três entidades.
-- [ ] Dados do relatório coerentes com os dados dos prints.
+- [x] Capa preenchida corretamente com os dados do aluno.
+- [x] Situação fictícia da Baozi Store descrita.
+- [x] Cliente identificado com nome seguido do RU.
+- [x] Produto e pedido descritos na situação fictícia.
+- [x] Diagrama de Caso de Uso incluído.
+- [x] Entidades e campos documentados.
+- [x] Endpoints implementados documentados.
+- [x] Prints de POST para Cliente, Produto e Pedido.
+- [x] Prints de GET geral para as três entidades.
+- [x] Prints de GET por ID para as três entidades.
+- [x] Prints de DELETE para as três entidades.
+- [x] Dados do relatório coerentes com os dados dos prints.
 - [ ] Link do repositório acessível e contendo o código-fonte.
-- [ ] Projeto utiliza Java, Spring Boot, Spring Data JPA e banco relacional.
-- [ ] JSON utilizado nos endpoints.
-- [ ] Pacotes `model`, `repository` e `controller` presentes.
+- [x] Projeto utiliza Java, Spring Boot, Spring Data JPA e banco relacional.
+- [x] JSON utilizado nos endpoints.
+- [x] Pacotes `model`, `repository` e `controller` presentes.
 - [ ] PDF revisado e salvo no formato solicitado.
 
 ---
@@ -559,8 +559,8 @@ Os códigos acima são uma convenção de projeto aprovada. Os códigos e as men
 |---|---|---|
 | Modelar os diagramas com base na solução técnica aprovada | Concluído em 13/12/2026: Caso de Uso, DER e Diagrama de Classes elaborados, aprovados e revisados quanto à consistência. | Fase 4 — Modelagem e diagramas |
 | Implementar a API e configurar o projeto conforme a Fase 3 | Concluída em 14/12/2026. | Fase 5 — Implementação |
-| Executar testes no Postman e produzir capturas obrigatórias | Estratégia definida; execução ainda não iniciada. | Fase 6 — Testes e validação |
-| Montar o PDF final e entregar o repositório | Estrutura de entrega já identificada no manual; execução futura. | Fase 7 — Documentação e entrega |
+| Executar testes no Postman e produzir capturas obrigatórias | Concluído em 14/12/2026, conforme o [Roteiro de Testes](Roteiro_de_Testes.md). | Fase 6 — Testes e validação |
+| Montar o PDF final e entregar o repositório | PDF montado em 14/12/2026; entrega pendente. | Fase 7 — Documentação e entrega |
 
 ## 7. Consolidação das decisões discutidas em 13/12/2026
 
@@ -580,7 +580,7 @@ O manual define o modelo básico, as entidades, os endpoints, as tecnologias, o 
 
 ### 7.3. Próximo passo
 
-As Fases 1, 2, 3 e 4 foram concluídas em 13/12/2026. As decisões técnicas aprovadas incluem Java 21, Spring Boot 4.2.0, Maven, H2 em memória, arquitetura enxuta, associações JPA, contratos JSON, validações, tratamento de erros, estratégia de testes e ADRs. O atributo complementar `Pedido.valorTotal` foi formalizado no [ADR-005](ADRs/ADR-005_Valor_Total_do_Pedido.md). Na Fase 4, foram concluídos o Diagrama de Caso de Uso obrigatório, o DER revisado e o Diagrama de Classes complementar. A Fase 5 foi concluída em 14/12/2026; a próxima etapa é a Fase 6 — Testes e validação.
+As Fases 1, 2, 3 e 4 foram concluídas em 13/12/2026. As decisões técnicas aprovadas incluem Java 21, Spring Boot 4.2.0, Maven, H2 em memória, arquitetura enxuta, associações JPA, contratos JSON, validações, tratamento de erros, estratégia de testes e ADRs. O atributo complementar `Pedido.valorTotal` foi formalizado no [ADR-005](ADRs/ADR-005_Valor_Total_do_Pedido.md). Na Fase 4, foram concluídos o Diagrama de Caso de Uso obrigatório, o DER revisado e o Diagrama de Classes complementar. As Fases 5 e 6 foram concluídas em 14/12/2026; a Fase 7 — Documentação e entrega está em andamento.
 
 ## 8. Registro de progresso
 
@@ -593,8 +593,8 @@ Atualizar esta seção ao concluir cada fase.
 | 3 — Planejamento da solução | Concluída | 13/12/2026 | Stack, arquitetura, JPA, contratos REST/JSON, validações, logs, testes e ADRs aprovados; ADR-005 registra `Pedido.valorTotal`. |
 | 4 — Modelagem e diagramas | Concluída | 13/12/2026 | Diagrama de Caso de Uso, DER e Diagrama de Classes aprovados; consistência entre os modelos revisada. |
 | 5 — Implementação | Concluída | 14/12/2026 | API implementada com as 13 rotas e as regras aprovadas; README com instruções de execução. |
-| 6 — Testes e validação | Não iniciada | — | — |
-| 7 — Documentação e entrega | Não iniciada | — | — |
+| 6 — Testes e validação | Concluída | 14/12/2026 | Operações obrigatórias e regras de negócio testadas no Postman, com prints. |
+| 7 — Documentação e entrega | Em andamento | — | PDF montado; faltam a revisão final e a entrega. |
 
 ## 9. Regra de condução do trabalho
 
