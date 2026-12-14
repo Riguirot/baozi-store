@@ -8,17 +8,21 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.baozistore.dto.ClienteRequest;
 import com.baozistore.dto.ClienteResponse;
+import com.baozistore.exception.ConflitoException;
 import com.baozistore.exception.RecursoNaoEncontradoException;
 import com.baozistore.model.Cliente;
 import com.baozistore.repository.ClienteRepository;
+import com.baozistore.repository.PedidoRepository;
 
 @Service
 public class ClienteService {
 
     private final ClienteRepository clienteRepository;
+    private final PedidoRepository pedidoRepository;
 
-    public ClienteService(ClienteRepository clienteRepository) {
+    public ClienteService(ClienteRepository clienteRepository, PedidoRepository pedidoRepository) {
         this.clienteRepository = clienteRepository;
+        this.pedidoRepository = pedidoRepository;
     }
 
     @Transactional
@@ -39,7 +43,11 @@ public class ClienteService {
 
     @Transactional
     public void excluir(Long id) {
-        clienteRepository.delete(obter(id));
+        Cliente cliente = obter(id);
+        if (pedidoRepository.existsByClienteId(id)) {
+            throw new ConflitoException("Cliente com id " + id + " possui pedidos associados e não pode ser excluído.");
+        }
+        clienteRepository.delete(cliente);
     }
 
     private Cliente obter(Long id) {

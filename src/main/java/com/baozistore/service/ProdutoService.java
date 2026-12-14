@@ -8,17 +8,21 @@ import org.springframework.transaction.annotation.Transactional;
 import com.baozistore.dto.ProdutoAtualizacaoRequest;
 import com.baozistore.dto.ProdutoRequest;
 import com.baozistore.dto.ProdutoResponse;
+import com.baozistore.exception.ConflitoException;
 import com.baozistore.exception.RecursoNaoEncontradoException;
 import com.baozistore.model.Produto;
+import com.baozistore.repository.PedidoRepository;
 import com.baozistore.repository.ProdutoRepository;
 
 @Service
 public class ProdutoService {
 
     private final ProdutoRepository produtoRepository;
+    private final PedidoRepository pedidoRepository;
 
-    public ProdutoService(ProdutoRepository produtoRepository) {
+    public ProdutoService(ProdutoRepository produtoRepository, PedidoRepository pedidoRepository) {
         this.produtoRepository = produtoRepository;
+        this.pedidoRepository = pedidoRepository;
     }
 
     @Transactional
@@ -48,7 +52,11 @@ public class ProdutoService {
 
     @Transactional
     public void excluir(Long id) {
-        produtoRepository.delete(obter(id));
+        Produto produto = obter(id);
+        if (pedidoRepository.existsByProdutoId(id)) {
+            throw new ConflitoException("Produto com id " + id + " possui pedidos associados e não pode ser excluído.");
+        }
+        produtoRepository.delete(produto);
     }
 
     private Produto obter(Long id) {
