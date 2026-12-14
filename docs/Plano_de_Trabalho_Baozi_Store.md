@@ -4,7 +4,7 @@
 **Instituição:** Centro Universitário Internacional UNINTER  
 **Base principal:** *Trabalho de Desenvolvimento Web Back End — API REST Baozi Store*, material da professora Luciane Kanashiro, Me.  
 **Modelo de entrega:** `ATIVIDADE PRATICA - MODELO.docx`  
-**Status:** Documento de trabalho ativo — Fases 1, 2, 3 e 4 concluídas em 13/12/2026. Próxima etapa: Fase 5 — Implementação da API.
+**Status:** Documento de trabalho ativo — Fases 1 a 4 concluídas em 13/12/2026 e Fase 5 em 14/12/2026. Próxima etapa: Fase 6 — Testes e validação.
 
 ---
 
@@ -564,7 +564,7 @@ Os códigos acima são uma convenção de projeto aprovada. Os códigos e as men
 | Decisão/atividade | Situação | Fase prevista |
 |---|---|---|
 | Modelar os diagramas com base na solução técnica aprovada | Concluído em 13/12/2026: Caso de Uso, DER e Diagrama de Classes elaborados, aprovados e revisados quanto à consistência. | Fase 4 — Modelagem e diagramas |
-| Implementar a API e configurar o projeto conforme a Fase 3 | Planejamento concluído; implementação ainda não iniciada. | Fase 5 — Implementação |
+| Implementar a API e configurar o projeto conforme a Fase 3 | Concluída em 14/12/2026. | Fase 5 — Implementação |
 | Executar testes no Postman e produzir capturas obrigatórias | Estratégia definida; execução ainda não iniciada. | Fase 6 — Testes e validação |
 | Montar o PDF final e entregar o repositório | Estrutura de entrega já identificada no manual; execução futura. | Fase 7 — Documentação e entrega |
 
@@ -598,7 +598,7 @@ Atualizar esta seção ao concluir cada fase.
 | 2 — Engenharia de requisitos | Concluída | 13/12/2026 | Requisitos, regras e critérios aprovados; DEC11 define `estoque = false` por padrão, salvo envio explícito de `true`. Detalhamento técnico foi concluído na Fase 3. |
 | 3 — Planejamento da solução | Concluída | 13/12/2026 | Stack, arquitetura, JPA, contratos REST/JSON, validações, logs, testes e ADRs aprovados; ADR-005 registra `Pedido.valorTotal`. |
 | 4 — Modelagem e diagramas | Concluída | 13/12/2026 | Diagrama de Caso de Uso, DER e Diagrama de Classes aprovados; consistência entre os modelos revisada. |
-| 5 — Implementação | Não iniciada | — | — |
+| 5 — Implementação | Concluída | 14/12/2026 | API implementada com as 13 rotas e as regras aprovadas; README com instruções de execução. |
 | 6 — Testes e validação | Não iniciada | — | — |
 | 7 — Documentação e entrega | Não iniciada | — | — |
 
