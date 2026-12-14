@@ -97,4 +97,3 @@ O exemplo considera preço unitário de R$ 8,00 no instante da criação.
 
 - **Manual:** `TRABALHO DE DESENVOLVIMENTO WEB BACK_2026.pdf`, p. 2–3 — Pedido contém cliente, produto e quantidade; Produto contém preço.
 - **Projeto:** decisão aprovada durante a Fase 3 em 13/12/2026.
-- **Documento de planejamento:** `Fase_3_Planejamento_da_Solucao_Baozi_Store.md`, seção 5.5.
