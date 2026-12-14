@@ -115,6 +115,7 @@ As regras são separadas entre as que vêm diretamente do manual e as decisões 
 | RN16 | O cadastro de Produto no catálogo não depende de o produto estar disponível para venda. | [P] decisão aprovada na revisão da Fase 2 | Deve ser possível manter um produto cadastrado com `estoque = false`. |
 | RN17 | A disponibilidade do Produto poderá ser alterada por `PUT /produtos/{id}`. | [P] decisão aprovada na revisão da Fase 2; PUT permitido como opcional em M4 | Alterar o indicador de disponibilidade não equivale a controlar quantidades ou movimentações físicas. |
 | RN18 | No cadastro de Produto, o campo `estoque` terá valor padrão `false`; somente quando o cliente da API informar explicitamente o Boolean `true` o produto será cadastrado como disponível. | [P] DEC11, aprovada em 13/12/2026 | Se `estoque` for omitido ou enviado como `false`, o produto será persistido como indisponível. Se enviado como `true`, será persistido como disponível. Valores de tipo incompatível com Boolean devem ser rejeitados como requisição inválida. |
+| RN19 | O pedido deve registrar `valorTotal`, calculado pelo servidor como preço vigente do produto × quantidade no momento da criação. | [P] ADR-005, acrescentada na Fase 3 | O total é persistido e não muda se o preço do produto for alterado depois. O consumidor da API não informa esse valor. |
 
 ### 5.3. Regra aprovada para o valor padrão de `estoque`
 
@@ -127,7 +128,7 @@ O campo `estoque` é opcional no corpo do POST de Produto. A regra aprovada é *
 
 Essa definição não cria controle quantitativo de estoque. O campo continua representando exclusivamente a disponibilidade do produto para venda.
 
-Não serão adicionadas regras para nomes únicos, limite máximo de quantidade, desconto, cálculo de total ou baixa de estoque físico, pois o manual não fornece requisitos para isso.
+Não serão adicionadas regras para nomes únicos, limite máximo de quantidade, desconto ou baixa de estoque físico, pois o manual não fornece requisitos para isso. O cálculo do total do pedido, inicialmente fora desta especificação, foi acrescentado na Fase 3 como decisão de projeto (RN19 e [ADR-005](../ADRs/ADR-005_Valor_Total_do_Pedido.md)).
 
 ---
 
@@ -196,13 +197,15 @@ Os critérios de aceitação permitem verificar objetivamente se os requisitos f
 | CA19 | Excluir cliente que ainda possui pedido associado. | HTTP 409; cliente e pedido permanecem no banco. |
 | CA20 | Excluir produto que ainda possui pedido associado. | HTTP 409; produto e pedido permanecem no banco. |
 | CA21 | Excluir registro inexistente. | HTTP 404. |
-| CA22 | Conferir persistência após reiniciar a aplicação, conforme banco escolhido. | Os dados persistidos continuam disponíveis quando a configuração do banco for persistente; o teste depende da escolha de banco na Fase 3. |
+| CA22 | Reiniciar a aplicação e listar os registros. | HTTP 200 com coleções vazias: o H2 em memória, escolhido na Fase 3, descarta os dados ao encerrar a aplicação. |
 | CA23 | Atualizar um produto existente por `PUT /produtos/{id}`, alterando seus dados e/ou `estoque`. | HTTP 200; consulta posterior deve apresentar os valores atualizados. |
 | CA24 | Verificar que um produto com `estoque = false` não aceita pedido e que, após alterar para `true` via PUT, aceita um pedido válido. | Com `false`, POST de Pedido responde HTTP 409; depois do PUT para `true`, um POST válido de Pedido responde HTTP 201. |
 | CA25 | Cadastrar Produto omitindo o campo `estoque`. | HTTP 201; resposta e consulta posterior devem apresentar `estoque = false`. |
 | CA26 | Cadastrar Produto informando explicitamente `estoque = true`. | HTTP 201; resposta e consulta posterior devem apresentar `estoque = true`. |
+| CA27 | Cadastrar pedido de 5 unidades de um produto disponível com preço de R$ 8,00. | HTTP 201; resposta e consulta posterior devem apresentar `valorTotal = 40.00`. |
+| CA28 | Alterar o preço do produto via PUT depois de criado o pedido e consultar o pedido novamente. | HTTP 200; `valorTotal` do pedido permanece inalterado. |
 
-**Observação:** CA22 é um critério técnico recomendado, não uma exigência expressa no manual. Se for escolhido H2 em modo exclusivamente em memória, o comportamento após reinicialização será diferente; a decisão do banco será tomada na Fase 3.
+**Observação:** CA22 é um critério técnico recomendado, não uma exigência expressa no manual. Foi atualizado após a escolha do H2 em memória na Fase 3. Durante uma mesma execução, os dados permanecem disponíveis; por isso, os prints do Postman devem ser feitos sem reiniciar a aplicação.
 
 ---
 

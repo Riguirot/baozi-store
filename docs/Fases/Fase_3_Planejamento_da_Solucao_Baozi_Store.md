@@ -189,7 +189,7 @@ O total calculado será persistido em `Pedido` e não será recalculado quando o
 
 O consumidor da API não enviará `valorTotal` no POST. A Service fará o cálculo usando `BigDecimal`; o DTO de resposta incluirá o total. Não serão adicionados pagamento, desconto, imposto, frete, carrinho ou outros mecanismos comerciais.
 
-O registro formal está em [ADR-005 — Valor total do pedido como snapshot da criação](ADR-005_Valor_Total_do_Pedido.md).
+O registro formal está em [ADR-005 — Valor total do pedido como snapshot da criação](../ADRs/ADR-005_Valor_Total_do_Pedido.md).
 
 ---
 
@@ -440,7 +440,7 @@ Todos os pontos de planejamento foram aprovados em 13/12/2026:
 - [x] Estratégia de inicialização do H2 definida.
 - [x] Estratégia de testes enxuta aprovada, com Postman como instrumento principal.
 - [x] Sequência de implementação aprovada.
-- [x] ADRs necessários registrados, incluindo ADR-005.
+- [x] ADRs necessários registrados: ADR-001 a ADR-004 resumidos na seção 12 e ADR-005 em documento individual.
 
 **Conclusão:** a Fase 3 está concluída. A próxima atividade é a Fase 4 — Modelagem e diagramas. A implementação não deve começar antes da conclusão da modelagem prevista no plano.
 

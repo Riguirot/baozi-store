@@ -109,7 +109,7 @@ Os nomes podem ser alterados, conforme permitido pelo manual, mas a proposta ini
 
 **Status:** Concluída em 13/12/2026. As ambiguidades centrais identificadas na análise foram discutidas e as decisões correspondentes foram aprovadas e registradas neste plano e no documento detalhado da Fase 1.
 
-**Registro detalhado:** [Fase 1 — Análise do Problema: Baozi Store](Fase_1_Analise_do_Problema_Baozi_Store.md).
+**Registro detalhado:** [Fase 1 — Análise do Problema: Baozi Store](Fases/Fase_1_Analise_do_Problema_Baozi_Store.md).
 
 **Objetivo:** compreender o problema proposto antes de especificar ou implementar a solução.
 
@@ -154,7 +154,7 @@ O contexto da Baozi Store, o objetivo da API, o ator e os limites do escopo deve
 
 **Objetivo:** transformar o estudo de caso e as decisões aprovadas na Fase 1 em requisitos verificáveis, mantendo rastreabilidade até o manual da professora.
 
-**Registro detalhado:** [Fase 2 — Engenharia de Requisitos: Baozi Store](Fase_2_Engenharia_de_Requisitos_Baozi_Store.md).
+**Registro detalhado:** [Fase 2 — Engenharia de Requisitos: Baozi Store](Fases/Fase_2_Engenharia_de_Requisitos_Baozi_Store.md).
 
 ### Escopo desta fase
 
@@ -217,7 +217,7 @@ Critério atendido em 13/12/2026: os requisitos obrigatórios estão identificad
 | Diagnóstico | Log interno da exceção completa em falhas inesperadas; nunca expor stack trace ao consumidor. |
 | H2/JPA | `jdbc:h2:mem:baozistore;DB_CLOSE_ON_EXIT=FALSE` e `spring.jpa.hibernate.ddl-auto=create-drop`; sem Seed ou migrações. |
 | Testes | Postman como instrumento principal e obrigatório; sem suíte automatizada extensa. |
-| ADRs | ADR-001 a ADR-005 registrados. |
+| ADRs | ADR-001 a ADR-004 registrados de forma resumida na seção 12 da Fase 3; ADR-005 registrado em documento individual. |
 
 ### Rotas aprovadas
 
@@ -239,7 +239,7 @@ Critério atendido em 13/12/2026: os requisitos obrigatórios estão identificad
 
 ### Regra complementar do valor total
 
-O manual define que o pedido contém cliente, produto e quantidade, sem exigir expressamente `valorTotal`. O projeto aprovou acrescentar `Pedido.valorTotal` como `BigDecimal`: a API calcula `preço do produto no momento da criação × quantidade`, persiste o resultado e não o recalcula quando o preço atual do produto mudar. O consumidor não envia o total no POST. Ver [ADR-005 — Valor total do pedido](ADR-005_Valor_Total_do_Pedido.md).
+O manual define que o pedido contém cliente, produto e quantidade, sem exigir expressamente `valorTotal`. O projeto aprovou acrescentar `Pedido.valorTotal` como `BigDecimal`: a API calcula `preço do produto no momento da criação × quantidade`, persiste o resultado e não o recalcula quando o preço atual do produto mudar. O consumidor não envia o total no POST. Ver [ADR-005 — Valor total do pedido](ADRs/ADR-005_Valor_Total_do_Pedido.md).
 
 ### Estratégia de testes e implementação
 
@@ -247,9 +247,9 @@ A implementação será incremental: projeto e banco; Cliente; Produto; Pedido e
 
 ### Entregáveis e registros
 
-- [Fase 3 — Planejamento da Solução](Fase_3_Planejamento_da_Solucao_Baozi_Store.md)
+- [Fase 3 — Planejamento da Solução](Fases/Fase_3_Planejamento_da_Solucao_Baozi_Store.md)
 - [Consolidação das decisões da Fase 3](Atualizacao_Plano_de_Trabalho_Fase_3.md)
-- [ADR-005 — Valor total do pedido](ADR-005_Valor_Total_do_Pedido.md)
+- [ADR-005 — Valor total do pedido](ADRs/ADR-005_Valor_Total_do_Pedido.md)
 
 ### Fontes técnicas adicionais
 
@@ -284,7 +284,7 @@ O diagrama apresenta:
 
 O Cliente não foi incluído como ator porque, no escopo aprovado, é uma entidade cujos dados são administrados pelo Usuário da API; não há interação direta do cliente final com a API.
 
-**Arquivo:** `Diagrama_Caso_de_Uso_Baozi_Store.png`.
+**Arquivo:** `Diagramas/Casos de Uso.png`.
 
 **Rastreabilidade:** PDF da professora, p. 4, seção “2. Diagrama caso de uso”. A identificação do ator como “Usuário da API” é mantida conforme o enunciado.
 
@@ -304,7 +304,7 @@ O DER foi elaborado a partir do modelo simplificado fornecido pela professora e 
 
 O atributo `estoque` representa disponibilidade para venda (`true` = disponível; `false` = indisponível), não quantidade física.
 
-**Arquivo:** `DER.png`.
+**Arquivo:** `Diagramas/DER.png`.
 
 **Rastreabilidade:** PDF da professora, p. 2, figura “DER (Diagrama Entidade Relacionamento) simplificado”, e p. 2–3, atributos sugeridos.
 
@@ -320,7 +320,7 @@ O diagrama representa somente as três classes de domínio, com atributos privad
 
 As associações são navegáveis a partir de `Pedido`, refletindo a decisão JPA de utilizar dois relacionamentos `@ManyToOne`. As multiplicidades permanecem consistentes com o DER: muitos Pedidos para um Cliente e muitos Pedidos para um Produto. Não foram incluídos Controllers, Services, Repositories ou DTOs, pois o propósito é representar o modelo de domínio, não toda a arquitetura da aplicação.
 
-**Arquivo:** `Classes.png`.
+**Arquivo:** `Diagramas/Classes.png`.
 
 ### 4.4. Revisão de consistência
 
@@ -336,9 +336,9 @@ A revisão confirmou que:
 
 ### Entregáveis da Fase 4
 
-- `Diagrama_Caso_de_Uso_Baozi_Store.png` — diagrama obrigatório;
-- `DER.png` — modelo entidade-relacionamento revisado;
-- `Classes.png` — diagrama de classes complementar.
+- `Diagramas/Casos de Uso.png` — diagrama obrigatório;
+- `Diagramas/DER.png` — modelo entidade-relacionamento revisado;
+- `Diagramas/Classes.png` — diagrama de classes complementar.
 
 Os códigos PlantUML utilizados para gerar os diagramas foram construídos durante a fase e podem ser mantidos junto aos artefatos do projeto para facilitar alterações futuras.
 
@@ -586,7 +586,7 @@ O manual define o modelo básico, as entidades, os endpoints, as tecnologias, o 
 
 ### 7.3. Próximo passo
 
-As Fases 1, 2, 3 e 4 foram concluídas em 13/12/2026. A Fase 2 está registrada em [Fase 2 — Engenharia de Requisitos: Baozi Store](Fase_2_Engenharia_de_Requisitos_Baozi_Store.md), e a Fase 3 em [Fase 3 — Planejamento da Solução](Fase_3_Planejamento_da_Solucao_Baozi_Store.md). As decisões técnicas aprovadas incluem Java 21, Spring Boot 4.2.0, Maven, H2 em memória, arquitetura enxuta, associações JPA, contratos JSON, validações, tratamento de erros, estratégia de testes e ADRs. O atributo complementar `Pedido.valorTotal` foi formalizado no [ADR-005](ADR-005_Valor_Total_do_Pedido.md). Na Fase 4, foram concluídos o Diagrama de Caso de Uso obrigatório, o DER revisado e o Diagrama de Classes complementar. A próxima etapa é a Fase 5 — Implementação da API.
+As Fases 1, 2, 3 e 4 foram concluídas em 13/12/2026. A Fase 2 está registrada em [Fase 2 — Engenharia de Requisitos: Baozi Store](Fases/Fase_2_Engenharia_de_Requisitos_Baozi_Store.md), e a Fase 3 em [Fase 3 — Planejamento da Solução](Fases/Fase_3_Planejamento_da_Solucao_Baozi_Store.md). As decisões técnicas aprovadas incluem Java 21, Spring Boot 4.2.0, Maven, H2 em memória, arquitetura enxuta, associações JPA, contratos JSON, validações, tratamento de erros, estratégia de testes e ADRs. O atributo complementar `Pedido.valorTotal` foi formalizado no [ADR-005](ADRs/ADR-005_Valor_Total_do_Pedido.md). Na Fase 4, foram concluídos o Diagrama de Caso de Uso obrigatório, o DER revisado e o Diagrama de Classes complementar. A próxima etapa é a Fase 5 — Implementação da API.
 
 ## 8. Registro de progresso
 

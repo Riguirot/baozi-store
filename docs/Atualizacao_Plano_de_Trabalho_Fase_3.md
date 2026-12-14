@@ -27,13 +27,13 @@ A atividade será desenvolvida com qualidade e sem expansão desnecessária para
 | Logs | Falhas inesperadas registram stack trace no log do servidor; stack trace não é exposta ao consumidor. Sem chamadas de log indiscriminadas em todos os métodos. |
 | H2/JPA | `jdbc:h2:mem:baozistore;DB_CLOSE_ON_EXIT=FALSE`, `ddl-auto=create-drop`, sem seed e sem migrações. |
 | Testes | Postman como meio principal e obrigatório de evidência; testes automatizados apenas pontuais se não aumentarem o escopo. |
-| ADRs | ADR-001 a ADR-005 registrados; ADR-005 documenta `valorTotal` como snapshot no momento da criação. |
+| ADRs | ADR-001 a ADR-004 registrados de forma resumida na seção 12 da Fase 3; ADR-005, em documento individual, documenta `valorTotal` como snapshot no momento da criação. |
 
 ## Esclarecimento sobre `valorTotal`
 
 O manual da professora exige que Pedido identifique cliente, produto e quantidade, mas não exige expressamente o atributo `valorTotal`. O projeto decidiu acrescentá-lo como complemento simples: o servidor calcula `preço vigente × quantidade` no POST, persiste o resultado e retorna o campo nas respostas de Pedido. Uma alteração posterior no preço do Produto não modifica o total de pedidos anteriores.
 
-Registro individual: [ADR-005 — Valor total do pedido como snapshot da criação](ADR-005_Valor_Total_do_Pedido.md).
+Registro individual: [ADR-005 — Valor total do pedido como snapshot da criação](ADRs/ADR-005_Valor_Total_do_Pedido.md).
 
 ## Tratamento de erros e diagnóstico
 
@@ -47,5 +47,5 @@ O JSON retornado ao Postman informa o contexto da falha (data/hora, status, mens
 - Fase 4 — Modelagem e diagramas: próxima etapa.
 - Fases 5 a 7 — Implementação, testes e entrega: ainda não iniciadas.
 
-**Documento detalhado:** [Fase 3 — Planejamento da Solução](Fase_3_Planejamento_da_Solucao_Baozi_Store.md).  
+**Documento detalhado:** [Fase 3 — Planejamento da Solução](Fases/Fase_3_Planejamento_da_Solucao_Baozi_Store.md).  
 **Plano central:** [Plano de Trabalho Baozi Store](Plano_de_Trabalho_Baozi_Store.md).
