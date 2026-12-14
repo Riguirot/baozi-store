@@ -107,9 +107,7 @@ Os nomes podem ser alterados, conforme permitido pelo manual, mas a proposta ini
 
 ## Fase 1 — Análise do estudo de caso
 
-**Status:** Concluída em 13/12/2026. As ambiguidades centrais identificadas na análise foram discutidas e as decisões correspondentes foram aprovadas e registradas neste plano e no documento detalhado da Fase 1.
-
-**Registro detalhado:** [Fase 1 — Análise do Problema: Baozi Store](Fases/Fase_1_Analise_do_Problema_Baozi_Store.md).
+**Status:** Concluída em 13/12/2026. As ambiguidades centrais identificadas na análise foram discutidas e as decisões correspondentes foram aprovadas e registradas neste plano.
 
 **Objetivo:** compreender o problema proposto antes de especificar ou implementar a solução.
 
@@ -153,8 +151,6 @@ O contexto da Baozi Store, o objetivo da API, o ator e os limites do escopo deve
 **Status:** Concluída em 13/12/2026 — requisitos funcionais, restrições técnicas, regras de negócio, critérios de aceitação e requisitos de entrega revisados e aprovados.
 
 **Objetivo:** transformar o estudo de caso e as decisões aprovadas na Fase 1 em requisitos verificáveis, mantendo rastreabilidade até o manual da professora.
-
-**Registro detalhado:** [Fase 2 — Engenharia de Requisitos: Baozi Store](Fases/Fase_2_Engenharia_de_Requisitos_Baozi_Store.md).
 
 ### Escopo desta fase
 
@@ -217,7 +213,7 @@ Critério atendido em 13/12/2026: os requisitos obrigatórios estão identificad
 | Diagnóstico | Log interno da exceção completa em falhas inesperadas; nunca expor stack trace ao consumidor. |
 | H2/JPA | `jdbc:h2:mem:baozistore;DB_CLOSE_ON_EXIT=FALSE` e `spring.jpa.hibernate.ddl-auto=create-drop`; sem Seed ou migrações. |
 | Testes | Postman como instrumento principal e obrigatório; sem suíte automatizada extensa. |
-| ADRs | ADR-001 a ADR-004 registrados de forma resumida na seção 12 da Fase 3; ADR-005 registrado em documento individual. |
+| ADRs | ADR-001 a ADR-005 registrados em documentos individuais na pasta `ADRs/`. |
 
 ### Rotas aprovadas
 
@@ -247,8 +243,6 @@ A implementação será incremental: projeto e banco; Cliente; Produto; Pedido e
 
 ### Entregáveis e registros
 
-- [Fase 3 — Planejamento da Solução](Fases/Fase_3_Planejamento_da_Solucao_Baozi_Store.md)
-- [Consolidação das decisões da Fase 3](Atualizacao_Plano_de_Trabalho_Fase_3.md)
 - [ADR-005 — Valor total do pedido](ADRs/ADR-005_Valor_Total_do_Pedido.md)
 
 ### Fontes técnicas adicionais
@@ -586,7 +580,7 @@ O manual define o modelo básico, as entidades, os endpoints, as tecnologias, o 
 
 ### 7.3. Próximo passo
 
-As Fases 1, 2, 3 e 4 foram concluídas em 13/12/2026. A Fase 2 está registrada em [Fase 2 — Engenharia de Requisitos: Baozi Store](Fases/Fase_2_Engenharia_de_Requisitos_Baozi_Store.md), e a Fase 3 em [Fase 3 — Planejamento da Solução](Fases/Fase_3_Planejamento_da_Solucao_Baozi_Store.md). As decisões técnicas aprovadas incluem Java 21, Spring Boot 4.2.0, Maven, H2 em memória, arquitetura enxuta, associações JPA, contratos JSON, validações, tratamento de erros, estratégia de testes e ADRs. O atributo complementar `Pedido.valorTotal` foi formalizado no [ADR-005](ADRs/ADR-005_Valor_Total_do_Pedido.md). Na Fase 4, foram concluídos o Diagrama de Caso de Uso obrigatório, o DER revisado e o Diagrama de Classes complementar. A próxima etapa é a Fase 5 — Implementação da API.
+As Fases 1, 2, 3 e 4 foram concluídas em 13/12/2026. As decisões técnicas aprovadas incluem Java 21, Spring Boot 4.2.0, Maven, H2 em memória, arquitetura enxuta, associações JPA, contratos JSON, validações, tratamento de erros, estratégia de testes e ADRs. O atributo complementar `Pedido.valorTotal` foi formalizado no [ADR-005](ADRs/ADR-005_Valor_Total_do_Pedido.md). Na Fase 4, foram concluídos o Diagrama de Caso de Uso obrigatório, o DER revisado e o Diagrama de Classes complementar. A Fase 5 foi concluída em 14/12/2026; a próxima etapa é a Fase 6 — Testes e validação.
 
 ## 8. Registro de progresso
 
