@@ -31,3 +31,9 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### Arquivos apenas locais ###
+/Entrega/
+/Prints/
+/docs/ATIVIDADE PRATICA - MODELO.docx
+/docs/TRABALHO DE DESENVOLVIMENTO WEB BACK_2026.pdf
