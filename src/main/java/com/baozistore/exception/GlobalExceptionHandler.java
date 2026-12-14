@@ -33,6 +33,11 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         return resposta(HttpStatus.NOT_FOUND, ex.getMessage(), request.getRequestURI());
     }
 
+    @ExceptionHandler(ConflitoException.class)
+    public ResponseEntity<ErroResponse> conflito(ConflitoException ex, HttpServletRequest request) {
+        return resposta(HttpStatus.CONFLICT, ex.getMessage(), request.getRequestURI());
+    }
+
     /** Falhas inesperadas: a stack trace vai para o log, nunca para o consumidor. */
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ErroResponse> inesperado(Exception ex, HttpServletRequest request) {

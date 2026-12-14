@@ -16,13 +16,21 @@ public class BaoziStoreApplication {
 		SpringApplication.run(BaoziStoreApplication.class, args);
 	}
 
-	/** Campos Boolean aceitam somente true/false: textos e números resultam em HTTP 400. */
+	/**
+	 * Impede conversões silenciosas do Jackson, que passam a resultar em HTTP 400:
+	 * Boolean aceita somente true/false e inteiros não aceitam decimais nem textos.
+	 */
 	@Bean
-	JsonMapperBuilderCustomizer booleanoEstrito() {
-		return builder -> builder.withCoercionConfig(LogicalType.Boolean, config -> config
-				.setCoercion(CoercionInputShape.String, CoercionAction.Fail)
-				.setCoercion(CoercionInputShape.EmptyString, CoercionAction.Fail)
-				.setCoercion(CoercionInputShape.Integer, CoercionAction.Fail));
+	JsonMapperBuilderCustomizer tiposEstritos() {
+		return builder -> builder
+				.withCoercionConfig(LogicalType.Boolean, config -> config
+						.setCoercion(CoercionInputShape.String, CoercionAction.Fail)
+						.setCoercion(CoercionInputShape.EmptyString, CoercionAction.Fail)
+						.setCoercion(CoercionInputShape.Integer, CoercionAction.Fail))
+				.withCoercionConfig(LogicalType.Integer, config -> config
+						.setCoercion(CoercionInputShape.String, CoercionAction.Fail)
+						.setCoercion(CoercionInputShape.EmptyString, CoercionAction.Fail)
+						.setCoercion(CoercionInputShape.Float, CoercionAction.Fail));
 	}
 
 }
