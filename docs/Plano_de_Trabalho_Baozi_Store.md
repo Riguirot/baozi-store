@@ -4,7 +4,7 @@
 **Instituição:** Centro Universitário Internacional UNINTER  
 **Base principal:** *Trabalho de Desenvolvimento Web Back End — API REST Baozi Store*, material da professora Luciane Kanashiro, Me.  
 **Modelo de entrega:** `ATIVIDADE PRATICA - MODELO.docx`  
-**Status:** Documento de trabalho ativo — Fases 1, 2 e 3 concluídas em 13/12/2026. Planejamento técnico aprovado; próxima etapa: Fase 4 — Modelagem e diagramas.
+**Status:** Documento de trabalho ativo — Fases 1, 2, 3 e 4 concluídas em 13/12/2026. Próxima etapa: Fase 5 — Implementação da API.
 
 ---
 
@@ -99,7 +99,7 @@ Os nomes podem ser alterados, conforme permitido pelo manual, mas a proposta ini
 
 **Referência:** PDF da professora, p. 2–3, “DER (Diagrama Entidade Relacionamento) simplificado” e “Entidades Obrigatórias”.
 
-> **Ponto a decidir na modelagem:** o manual apresenta os campos `clienteId` e `produtoId` como identificadores `Long`, além de fornecer um DER simplificado e exigir Spring Data JPA. Na fase de planejamento técnico, vamos decidir como representar esses vínculos no código e no banco (por exemplo, como atributos de ID ou como associações JPA), sem perder a correspondência com o modelo pedido pela professora. A decisão será documentada.
+> **Decisão aprovada na Fase 3:** no DER, `Pedido` apresenta `clienteId` e `produtoId` como referências `Long` (FK), preservando a representação da professora. Na implementação JPA e no Diagrama de Classes, esses vínculos serão representados por associações com os objetos `Cliente` e `Produto`, usando `@ManyToOne`. Assim, os modelos representam perspectivas diferentes e complementares da mesma relação.
 
 ---
 
@@ -266,39 +266,85 @@ Atendido em 13/12/2026: stack, arquitetura, entidades, associações JPA, rotas,
 
 ## Fase 4 — Modelagem e diagramas
 
-**Objetivo:** representar visualmente as funcionalidades e a estrutura de dados antes e durante a implementação.
+**Status:** Concluída em 13/12/2026. Os três diagramas foram elaborados, revisados e aprovados, e a consistência entre eles foi conferida.
 
-### 4.1. Diagrama de Caso de Uso — obrigatório
+**Objetivo:** representar visualmente as funcionalidades e o modelo de domínio da Baozi Store antes da implementação.
 
-O diagrama deverá:
+### 4.1. Diagrama de Caso de Uso UML — obrigatório [M]
 
-- utilizar notação UML de Caso de Uso;
-- apresentar o ator principal **Usuário da API**;
-- representar as funcionalidades relacionadas ao CRUD de Cliente, Produto e Pedido;
-- refletir as operações efetivamente previstas para a API;
-- incluir os casos de uso de atualização de Produto, pois o PUT opcional foi adotado para esse recurso.
+**Status:** Concluído e aprovado.
 
-**Atenção:** o manual exige o diagrama de caso de uso e especifica o ator e o conteúdo funcional esperado.
+O diagrama apresenta:
 
-**Fonte:** PDF, p. 4, seção “2. Diagrama caso de uso”.
+- ator principal **Usuário da API**, conforme a terminologia expressamente indicada pela professora;
+- limite do sistema identificado como `Baozi Store API`;
+- 13 casos de uso distribuídos entre Cliente, Produto e Pedido;
+- operações de cadastro, consulta por ID, listagem e exclusão para as três entidades;
+- atualização de Produto, operação PUT opcional adotada por decisão do projeto.
 
-### 4.2. DER — referência fornecida
+O Cliente não foi incluído como ator porque, no escopo aprovado, é uma entidade cujos dados são administrados pelo Usuário da API; não há interação direta do cliente final com a API.
 
-O manual já apresenta um DER simplificado com Cliente, Produto e Pedido. Vamos utilizá-lo como referência para conferir os atributos e os relacionamentos. O modelo do projeto deverá preservar os campos e vínculos básicos do manual e acrescentar `Pedido.valorTotal` como extensão aprovada, identificada como decisão [P] no ADR-005. A extensão não deverá ser apresentada como exigência da professora.
+**Arquivo:** `Diagrama_Caso_de_Uso_Baozi_Store.png`.
 
-**Fonte:** PDF, p. 2, figura “DER (Diagrama Entidade Relacionamento) simplificado”; extensão `valorTotal` documentada no ADR-005.
+**Rastreabilidade:** PDF da professora, p. 4, seção “2. Diagrama caso de uso”. A identificação do ator como “Usuário da API” é mantida conforme o enunciado.
 
-### 4.3. Diagrama de Classes — complementar
+### 4.2. Diagrama Entidade-Relacionamento (DER) — modelo do projeto [P]
 
-Poderá ser elaborado para ajudar a visualizar as classes Java e suas associações. Não aparece como entrega obrigatória no manual. Só será incluído no relatório se contribuir para explicar a implementação, sem substituir o Diagrama de Caso de Uso obrigatório.
+**Status:** Concluído e aprovado.
 
-### Entregável
+O DER foi elaborado a partir do modelo simplificado fornecido pela professora e preserva as três entidades e os tipos Java indicados no material. Foram identificadas as chaves primárias (PK), as chaves estrangeiras (FK) e as cardinalidades.
 
-Diagrama de Caso de Uso final e, como apoio ao desenvolvimento, DER revisado e/ou Diagrama de Classes.
+- `CLIENTE`: `id : Long` (PK), `nome : String`, `clienteDesde : LocalDate`.
+- `PRODUTO`: `id : Long` (PK), `nome : String`, `preco : BigDecimal`, `estoque : Boolean`.
+- `PEDIDO`: `id : Long` (PK), `clienteId : Long` (FK), `produtoId : Long` (FK), `quantidade : Integer` e `valorTotal : BigDecimal`.
+- Um Cliente pode estar associado a zero ou muitos Pedidos; cada Pedido referencia exatamente um Cliente.
+- Um Produto pode estar associado a zero ou muitos Pedidos; cada Pedido referencia exatamente um Produto.
 
-### Critério para concluir a fase
+`valorTotal` é uma extensão aprovada pelo projeto, não um atributo exigido expressamente pelo manual. O valor é calculado pela API na criação do pedido e persistido para preservar o valor histórico, conforme ADR-005.
 
-O Diagrama de Caso de Uso deve representar os casos de uso de todas as três entidades e estar coerente com os requisitos funcionais.
+O atributo `estoque` representa disponibilidade para venda (`true` = disponível; `false` = indisponível), não quantidade física.
+
+**Arquivo:** `DER.png`.
+
+**Rastreabilidade:** PDF da professora, p. 2, figura “DER (Diagrama Entidade Relacionamento) simplificado”, e p. 2–3, atributos sugeridos.
+
+### 4.3. Diagrama de Classes UML — complementar [P]
+
+**Status:** Concluído e aprovado como artefato complementar de engenharia. Não é uma entrega expressamente exigida pelo manual.
+
+O diagrama representa somente as três classes de domínio, com atributos privados e tipos Java:
+
+- `Cliente`: `id : Long`, `nome : String`, `clienteDesde : LocalDate`.
+- `Produto`: `id : Long`, `nome : String`, `preco : BigDecimal`, `estoque : Boolean`.
+- `Pedido`: `id : Long`, `quantidade : Integer`, `valorTotal : BigDecimal`, além das associações `cliente : Cliente` e `produto : Produto`.
+
+As associações são navegáveis a partir de `Pedido`, refletindo a decisão JPA de utilizar dois relacionamentos `@ManyToOne`. As multiplicidades permanecem consistentes com o DER: muitos Pedidos para um Cliente e muitos Pedidos para um Produto. Não foram incluídos Controllers, Services, Repositories ou DTOs, pois o propósito é representar o modelo de domínio, não toda a arquitetura da aplicação.
+
+**Arquivo:** `Classes.png`.
+
+### 4.4. Revisão de consistência
+
+A revisão confirmou que:
+
+- os três diagramas representam as mesmas entidades e os mesmos relacionamentos;
+- os tipos utilizados correspondem aos tipos Java indicados no material da professora;
+- o DER representa as FKs `clienteId` e `produtoId`, enquanto o Diagrama de Classes representa essas referências como associações Java;
+- as cardinalidades são coerentes entre DER e Diagrama de Classes;
+- `valorTotal` aparece como extensão de projeto, conforme ADR-005, sem ser atribuído ao enunciado da professora;
+- os 13 casos de uso correspondem às rotas aprovadas na Fase 3;
+- o ator do Diagrama de Caso de Uso permanece “Usuário da API”, conforme solicitado no manual.
+
+### Entregáveis da Fase 4
+
+- `Diagrama_Caso_de_Uso_Baozi_Store.png` — diagrama obrigatório;
+- `DER.png` — modelo entidade-relacionamento revisado;
+- `Classes.png` — diagrama de classes complementar.
+
+Os códigos PlantUML utilizados para gerar os diagramas foram construídos durante a fase e podem ser mantidos junto aos artefatos do projeto para facilitar alterações futuras.
+
+### Critério de conclusão
+
+Atendido em 13/12/2026: o Diagrama de Caso de Uso obrigatório está concluído e coerente com os requisitos; o DER e o Diagrama de Classes estão concluídos e consistentes entre si e com as decisões aprovadas na Fase 3. A Fase 4 está encerrada; a próxima etapa é a Fase 5 — Implementação.
 
 ---
 
@@ -517,7 +563,7 @@ Os códigos acima são uma convenção de projeto aprovada. Os códigos e as men
 
 | Decisão/atividade | Situação | Fase prevista |
 |---|---|---|
-| Modelar os diagramas com base na solução técnica aprovada | Pendente; diagrama de Caso de Uso é obrigatório e o Diagrama de Classes será complementar se ajudar a explicar o modelo. | Fase 4 — Modelagem e diagramas |
+| Modelar os diagramas com base na solução técnica aprovada | Concluído em 13/12/2026: Caso de Uso, DER e Diagrama de Classes elaborados, aprovados e revisados quanto à consistência. | Fase 4 — Modelagem e diagramas |
 | Implementar a API e configurar o projeto conforme a Fase 3 | Planejamento concluído; implementação ainda não iniciada. | Fase 5 — Implementação |
 | Executar testes no Postman e produzir capturas obrigatórias | Estratégia definida; execução ainda não iniciada. | Fase 6 — Testes e validação |
 | Montar o PDF final e entregar o repositório | Estrutura de entrega já identificada no manual; execução futura. | Fase 7 — Documentação e entrega |
@@ -540,7 +586,7 @@ O manual define o modelo básico, as entidades, os endpoints, as tecnologias, o 
 
 ### 7.3. Próximo passo
 
-A Fase 2 foi concluída em 13/12/2026 e está registrada em [Fase 2 — Engenharia de Requisitos: Baozi Store](Fase_2_Engenharia_de_Requisitos_Baozi_Store.md). A Fase 3 também foi concluída em 13/12/2026: Java 21, Spring Boot 4.2.0, Maven, H2 em memória, arquitetura, relacionamentos JPA, contratos JSON, validações, tratamento de erros, testes Postman e ADRs foram aprovados. Foi acrescentado `Pedido.valorTotal` como complemento do projeto, calculado e persistido no momento da criação, conforme [ADR-005](ADR-005_Valor_Total_do_Pedido.md). A próxima etapa é a Fase 4 — Modelagem e diagramas.
+As Fases 1, 2, 3 e 4 foram concluídas em 13/12/2026. A Fase 2 está registrada em [Fase 2 — Engenharia de Requisitos: Baozi Store](Fase_2_Engenharia_de_Requisitos_Baozi_Store.md), e a Fase 3 em [Fase 3 — Planejamento da Solução](Fase_3_Planejamento_da_Solucao_Baozi_Store.md). As decisões técnicas aprovadas incluem Java 21, Spring Boot 4.2.0, Maven, H2 em memória, arquitetura enxuta, associações JPA, contratos JSON, validações, tratamento de erros, estratégia de testes e ADRs. O atributo complementar `Pedido.valorTotal` foi formalizado no [ADR-005](ADR-005_Valor_Total_do_Pedido.md). Na Fase 4, foram concluídos o Diagrama de Caso de Uso obrigatório, o DER revisado e o Diagrama de Classes complementar. A próxima etapa é a Fase 5 — Implementação da API.
 
 ## 8. Registro de progresso
 
@@ -551,7 +597,7 @@ Atualizar esta seção ao concluir cada fase.
 | 1 — Análise do estudo de caso | Concluída | 13/12/2026 | Ambiguidades centrais resolvidas; DEC01–DEC09 aprovadas e registradas. |
 | 2 — Engenharia de requisitos | Concluída | 13/12/2026 | Requisitos, regras e critérios aprovados; DEC11 define `estoque = false` por padrão, salvo envio explícito de `true`. Detalhamento técnico foi concluído na Fase 3. |
 | 3 — Planejamento da solução | Concluída | 13/12/2026 | Stack, arquitetura, JPA, contratos REST/JSON, validações, logs, testes e ADRs aprovados; ADR-005 registra `Pedido.valorTotal`. |
-| 4 — Modelagem e diagramas | Não iniciada | — | — |
+| 4 — Modelagem e diagramas | Concluída | 13/12/2026 | Diagrama de Caso de Uso, DER e Diagrama de Classes aprovados; consistência entre os modelos revisada. |
 | 5 — Implementação | Não iniciada | — | — |
 | 6 — Testes e validação | Não iniciada | — | — |
 | 7 — Documentação e entrega | Não iniciada | — | — |
