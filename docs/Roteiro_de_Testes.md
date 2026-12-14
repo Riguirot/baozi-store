@@ -338,7 +338,7 @@ Comprovam as regras do projeto. Os prints são opcionais.
 
 A ordem importa: o pedido sai primeiro.
 
-### 20. Excluir o pedido 📷
+### 20. Excluir o pedido
 
 `DELETE /pedidos/1`
 
@@ -359,13 +359,13 @@ A ordem importa: o pedido sai primeiro.
 }
 ```
 
-### 22. Excluir o produto 📷
+### 22. Excluir o produto
 
 `DELETE /produtos/1`
 
 **Esperado:** 204. Agora é permitido, pois não há pedidos.
 
-### 23. Excluir o cliente 📷
+### 23. Excluir o cliente
 
 `DELETE /clientes/1`
 
